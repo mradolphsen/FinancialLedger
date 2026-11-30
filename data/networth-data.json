@@ -275,7 +275,7 @@
     "2026-11": {
       "balances": {
         "savings": 3311.44,
-        "checking": 10,
+        "checking": 3.45,
         "usbank_ef": 3715.42,
         "usbank_cc": 607.23,
         "target_cc": 328.18,
