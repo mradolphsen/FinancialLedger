@@ -1236,6 +1236,9 @@ footer a{ color:var(--ink-faint); }
   </div>
 </div>
 
+<!-- Optional local config (kept out of Git via .gitignore). Defines window.APP_CONFIG.GITHUB_TOKEN -->
+<script src="config.js"></script>
+
 <script>
 
 /* ============================================================
@@ -1349,7 +1352,9 @@ function nextLoanTypeColor(){
    ============================================================ */
 
 let state   = loadJSON(LS_STATE, DEFAULT_STATE);
-let ghToken = localStorage.getItem(LS_TOKEN) || "";
+// Token priority: config.js (if present) -> token saved in this browser via Settings
+const CONFIG_TOKEN = String((window.APP_CONFIG && window.APP_CONFIG.GITHUB_TOKEN) || "").trim();
+let ghToken = CONFIG_TOKEN || localStorage.getItem(LS_TOKEN) || "";
 let ghSha   = localStorage.getItem(LS_SHA) || null;
 let dirty   = false;
 let saveTimer = null;
@@ -3904,14 +3909,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // Save GitHub Settings
   document.getElementById("saveGhBtn").addEventListener("click", () => {
     ghToken = document.getElementById("ghTokenInput").value.trim();
-    localStorage.setItem(LS_TOKEN, ghToken);
+    if(ghToken !== CONFIG_TOKEN) localStorage.setItem(LS_TOKEN, ghToken);  // don't copy the config.js token into browser storage
     saveToGitHub();
   });
 
   // Load from GitHub Button
   document.getElementById("loadGhBtn").addEventListener("click", () => {
     ghToken = document.getElementById("ghTokenInput").value.trim();
-    localStorage.setItem(LS_TOKEN, ghToken);
+    if(ghToken !== CONFIG_TOKEN) localStorage.setItem(LS_TOKEN, ghToken);  // don't copy the config.js token into browser storage
     loadFromGitHub();
   });
 
