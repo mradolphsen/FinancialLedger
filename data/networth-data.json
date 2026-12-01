@@ -365,6 +365,12 @@
       "credit": 0
     },
     {
+      "id": "92rhr4b",
+      "name": "Ed Financial",
+      "debit": 137,
+      "credit": 0
+    },
+    {
       "id": "jx98ub7",
       "name": "Paycheck",
       "debit": 0,
@@ -380,12 +386,6 @@
       "id": "xfksgqm",
       "name": "State Farm",
       "debit": 32.26,
-      "credit": 0
-    },
-    {
-      "id": "92rhr4b",
-      "name": "Ed Financial",
-      "debit": 137,
       "credit": 0
     },
     {
