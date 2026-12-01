@@ -412,6 +412,16 @@ table.data textarea.notes-locked{
   line-height:1.25; font-size:13px; font-weight:500;
 }
 table.data textarea.notes-locked:focus{ outline:none; }
+table.data textarea.notes-locked{ cursor:pointer; }
+
+/* NOTE EDIT POPUP (for months whose rows are locked) */
+#noteEditOverlay .modal-dialog{ max-width:520px; }
+#noteEditOverlay textarea{
+  width:100%; min-height:160px; border:1px solid var(--line); border-radius:4px; padding:8px 10px;
+  font-family:inherit; font-size:14px; line-height:1.4; background:var(--bg); color:var(--ink); resize:vertical;
+  box-sizing:border-box;
+}
+#noteEditOverlay textarea:focus{ outline:2px solid var(--blue); outline-offset:0; }
 
 td.total-cell{ font-weight:700; color:var(--navy); padding-left:10px; padding-right:10px; min-width:110px; }
 td.diff-cell{ padding-left:10px; padding-right:10px; min-width:110px; }
@@ -1209,6 +1219,23 @@ footer a{ color:var(--ink-faint); }
   </div>
 </div>
 
+<!-- ==================== NOTE EDIT MODAL (locked months) ==================== -->
+<div class="modal-overlay" id="noteEditOverlay">
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="noteEditTitle">
+    <div class="modal-head">
+      <h2 id="noteEditTitle">Edit note</h2>
+      <button class="icon-btn" id="noteEditCloseBtn" aria-label="Close note editor">✕</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="noteEditText" placeholder="Notes…"></textarea>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn" id="noteEditCancelBtn">Cancel</button>
+        <button class="btn primary" id="noteEditSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 
 /* ============================================================
@@ -1806,7 +1833,7 @@ function renderMonthTable(){
     html += `</tbody></table></div></div></div>`;
   });
 
-  html += `<p class="hint" style="margin-top:12px;">Net worth = total bank account balances minus total credit card balances for that month. Balances and notes lock automatically after 4 days into the new month.</p>`;
+  html += `<p class="hint" style="margin-top:12px;">Net worth = total bank account balances minus total credit card balances for that month. Balances lock automatically after 4 days into the new month. Notes stay editable: click a locked month's note to edit it in a popup.</p>`;
 
   container.innerHTML = html;
   fitLockedNotes(container);
@@ -3926,6 +3953,84 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+/* ============================================================
+   NOTE EDIT POPUP — locked months keep their read-only look,
+   but clicking the notes cell opens a popup to edit the text.
+   ============================================================ */
+(function(){
+  const overlay = document.getElementById("noteEditOverlay");
+  const textEl  = document.getElementById("noteEditText");
+  const titleEl = document.getElementById("noteEditTitle");
+  let editKey = null, originalText = "", sourceTa = null;
+
+  function openNoteEditor(ta){
+    const key = ta.getAttribute("data-month");
+    if(!key || !state.months[key]) return;
+    editKey = key;
+    sourceTa = ta;
+    originalText = state.months[key].notes || "";
+    titleEl.textContent = "Edit note — " + monthLabel(key);
+    textEl.value = originalText;
+    overlay.classList.add("open");
+    setTimeout(() => { textEl.focus(); textEl.setSelectionRange(textEl.value.length, textEl.value.length); }, 0);
+  }
+
+  function closeNoteEditor(){
+    overlay.classList.remove("open");
+    editKey = null; sourceTa = null;
+  }
+
+  function saveNote(){
+    if(!editKey) return;
+    const val = textEl.value;
+    if(val !== originalText){
+      state.months[editKey].notes = val;
+      markDirty();
+      // refresh the visible (locked) cell without re-rendering the whole table
+      const ta = document.querySelector(`textarea[data-kind="notes"][data-month="${editKey}"]`) || sourceTa;
+      if(ta){
+        ta.value = val;
+        fitLockedNotes(ta.closest("tr") || document);
+      }
+    }
+    closeNoteEditor();
+  }
+
+  // Click anywhere in a locked notes cell opens the editor
+  document.addEventListener("click", e => {
+    const cell = e.target.closest && e.target.closest("td.notes-col");
+    if(!cell) return;
+    const ta = cell.querySelector("textarea.notes-locked");
+    if(!ta) return;
+    ta.blur();
+    openNoteEditor(ta);
+  });
+
+  // Keyboard access: Enter on a focused locked note opens it
+  document.addEventListener("keydown", e => {
+    if(e.key === "Enter" && e.target.matches && e.target.matches("textarea.notes-locked")){
+      e.preventDefault();
+      openNoteEditor(e.target);
+    }
+  });
+
+  document.getElementById("noteEditSaveBtn").addEventListener("click", saveNote);
+  document.getElementById("noteEditCancelBtn").addEventListener("click", closeNoteEditor);
+  document.getElementById("noteEditCloseBtn").addEventListener("click", closeNoteEditor);
+
+  // Backdrop click closes only when nothing has been changed (avoids losing edits)
+  overlay.addEventListener("mousedown", e => {
+    if(e.target === overlay && textEl.value === originalText) closeNoteEditor();
+  });
+
+  // Esc cancels, Ctrl/Cmd+Enter saves
+  document.addEventListener("keydown", e => {
+    if(!overlay.classList.contains("open")) return;
+    if(e.key === "Escape"){ e.preventDefault(); closeNoteEditor(); }
+    else if(e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); saveNote(); }
+  });
+})();
 
 </script>
 </body>
