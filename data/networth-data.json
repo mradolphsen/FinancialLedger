@@ -365,6 +365,12 @@
       "credit": 0
     },
     {
+      "id": "jx98ub7",
+      "name": "Paycheck",
+      "debit": 0,
+      "credit": 1524.94
+    },
+    {
       "id": "dcekprb",
       "name": "RPU",
       "debit": 55.25,
@@ -381,12 +387,6 @@
       "name": "Ed Financial",
       "debit": 137,
       "credit": 0
-    },
-    {
-      "id": "jx98ub7",
-      "name": "Paycheck",
-      "debit": 0,
-      "credit": 1524.94
     },
     {
       "id": "0hnq7u5",
