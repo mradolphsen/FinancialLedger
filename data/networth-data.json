@@ -284,7 +284,9 @@
       "notes": "Mayo Bonus ($1,000)\n"
     },
     "2026-12": {
-      "balances": {},
+      "balances": {
+        "checking": 10
+      },
       "notes": ""
     }
   },
