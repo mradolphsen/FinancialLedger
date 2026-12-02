@@ -285,7 +285,8 @@
     },
     "2026-12": {
       "balances": {
-        "checking": 10
+        "checking": 10,
+        "savings": 3072.19
       },
       "notes": ""
     }
