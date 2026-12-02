@@ -394,6 +394,12 @@
       "credit": 1524.94
     },
     {
+      "id": "jhdxis4",
+      "name": "Car Payment",
+      "debit": 325,
+      "credit": 0
+    },
+    {
       "id": "pofk155",
       "name": "Target Card",
       "debit": 328.18,
@@ -428,12 +434,6 @@
       "name": "Paycheck",
       "debit": 0,
       "credit": 1524.94
-    },
-    {
-      "id": "jhdxis4",
-      "name": "Car Payment",
-      "debit": 325,
-      "credit": 0
     }
   ],
   "compCalculator": {
