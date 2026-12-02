@@ -382,6 +382,12 @@
       "credit": 0
     },
     {
+      "id": "jhdxis4",
+      "name": "Car Payment",
+      "debit": 325,
+      "credit": 0
+    },
+    {
       "id": "92rhr4b",
       "name": "Ed Financial",
       "debit": 137,
@@ -392,12 +398,6 @@
       "name": "Paycheck",
       "debit": 0,
       "credit": 1524.94
-    },
-    {
-      "id": "jhdxis4",
-      "name": "Car Payment",
-      "debit": 325,
-      "credit": 0
     },
     {
       "id": "pofk155",
