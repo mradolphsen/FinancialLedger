@@ -428,6 +428,12 @@
       "name": "Paycheck",
       "debit": 0,
       "credit": 1524.94
+    },
+    {
+      "id": "jhdxis4",
+      "name": "",
+      "debit": 0,
+      "credit": 0
     }
   ],
   "compCalculator": {
