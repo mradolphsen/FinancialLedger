@@ -394,6 +394,12 @@
       "credit": 1624.94
     },
     {
+      "id": "vbroijl",
+      "name": "Century Link",
+      "debit": 49,
+      "credit": 0
+    },
+    {
       "id": "jhdxis4",
       "name": "Car Payment",
       "debit": 325,
@@ -415,12 +421,6 @@
       "id": "qemj6lr",
       "name": "Scheels",
       "debit": 440.47,
-      "credit": 0
-    },
-    {
-      "id": "vbroijl",
-      "name": "Century Link",
-      "debit": 49,
       "credit": 0
     },
     {
