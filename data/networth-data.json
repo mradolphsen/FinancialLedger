@@ -364,6 +364,12 @@
       "credit": 0
     },
     {
+      "id": "xfksgqm",
+      "name": "State Farm",
+      "debit": 32.26,
+      "credit": 0
+    },
+    {
       "id": "nc2ve8d",
       "name": "Rent",
       "debit": 1281,
@@ -373,12 +379,6 @@
       "id": "pofk155",
       "name": "Target Card",
       "debit": 328.18,
-      "credit": 0
-    },
-    {
-      "id": "xfksgqm",
-      "name": "State Farm",
-      "debit": 32.26,
       "credit": 0
     },
     {
