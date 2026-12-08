@@ -400,6 +400,12 @@
       "credit": 1535.03
     },
     {
+      "id": "0hnq7u5",
+      "name": "US Bank",
+      "debit": 650.62,
+      "credit": 0
+    },
+    {
       "id": "vbroijl",
       "name": "Century Link",
       "debit": 49,
@@ -415,12 +421,6 @@
       "id": "jhdxis4",
       "name": "Car Payment",
       "debit": 325,
-      "credit": 0
-    },
-    {
-      "id": "0hnq7u5",
-      "name": "US Bank",
-      "debit": 650.62,
       "credit": 0
     },
     {
