@@ -498,6 +498,14 @@
       "myHourly": 30.29,
       "positionInfo": "Cert CRC",
       "compRatio": "86.58"
+    },
+    {
+      "id": "d1bgtzw",
+      "startMonth": "Mar 2027",
+      "positionInfo": "",
+      "basePay": 0,
+      "myHourly": 0,
+      "compRatio": ""
     }
   ],
   "privateLoans": {
