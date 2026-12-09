@@ -406,12 +406,6 @@
       "credit": 0
     },
     {
-      "id": "qemj6lr",
-      "name": "Scheels",
-      "debit": 440.47,
-      "credit": 0
-    },
-    {
       "id": "aljai1g",
       "name": "College Ave",
       "debit": 355,
@@ -421,6 +415,12 @@
       "id": "vbroijl",
       "name": "Century Link",
       "debit": 49,
+      "credit": 0
+    },
+    {
+      "id": "qemj6lr",
+      "name": "Scheels",
+      "debit": 440.47,
       "credit": 0
     },
     {
