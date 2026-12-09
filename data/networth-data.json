@@ -394,6 +394,12 @@
       "credit": 0
     },
     {
+      "id": "vbroijl",
+      "name": "Century Link",
+      "debit": 49,
+      "credit": 0
+    },
+    {
       "id": "jx98ub7",
       "name": "Paycheck",
       "debit": 0,
@@ -409,12 +415,6 @@
       "id": "qemj6lr",
       "name": "Scheels",
       "debit": 440.47,
-      "credit": 0
-    },
-    {
-      "id": "vbroijl",
-      "name": "Century Link",
-      "debit": 49,
       "credit": 0
     },
     {
