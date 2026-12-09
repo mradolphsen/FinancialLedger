@@ -400,12 +400,6 @@
       "credit": 1535.03
     },
     {
-      "id": "vbroijl",
-      "name": "Century Link",
-      "debit": 49,
-      "credit": 0
-    },
-    {
       "id": "0hnq7u5",
       "name": "US Bank",
       "debit": 699.39,
@@ -421,6 +415,12 @@
       "id": "aljai1g",
       "name": "College Ave",
       "debit": 355,
+      "credit": 0
+    },
+    {
+      "id": "vbroijl",
+      "name": "Century Link",
+      "debit": 49,
       "credit": 0
     },
     {
