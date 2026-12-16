@@ -1133,7 +1133,8 @@
           "interest": 17.08
         },
         "f3": {
-          "interest": 9.01
+          "interest": 9.01,
+          "payment": 319
         }
       }
     }
