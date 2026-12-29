@@ -347,8 +347,8 @@
     {
       "id": "etlbtt0",
       "name": "Car Loan",
-      "dueEstimate": "",
-      "amount": 0
+      "dueEstimate": "15th",
+      "amount": 325
     }
   ],
   "bills": [
