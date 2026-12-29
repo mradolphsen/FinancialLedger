@@ -345,10 +345,10 @@
       "amount": 15
     },
     {
-      "id": "z0oswt2",
+      "id": "etlbtt0",
       "name": "Car Loan",
-      "dueEstimate": "15th ",
-      "amount": 325
+      "dueEstimate": "",
+      "amount": 0
     }
   ],
   "bills": [
