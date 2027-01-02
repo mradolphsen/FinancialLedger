@@ -298,7 +298,10 @@
       "balances": {
         "savings": 2062.49,
         "usbank_ef": 6484.34,
-        "checking": 10
+        "checking": 10,
+        "usbank_cc": 300,
+        "target_cc": 0,
+        "scheels_cc": 300
       },
       "notes": ""
     }
