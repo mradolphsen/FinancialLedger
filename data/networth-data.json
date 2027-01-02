@@ -296,7 +296,8 @@
     },
     "2027-01": {
       "balances": {
-        "savings": 2062.49
+        "savings": 2062.49,
+        "usbank_ef": 6484.34
       },
       "notes": ""
     }
