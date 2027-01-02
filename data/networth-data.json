@@ -295,7 +295,9 @@
       "notes": "Sold Car ($1,600)"
     },
     "2027-01": {
-      "balances": {},
+      "balances": {
+        "savings": 2062.49
+      },
       "notes": ""
     }
   },
